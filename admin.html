@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | إضافة مشكلة جديدة</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <h1>دليل <span>الحاسوب</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="admin-link"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="admin-header">
+            <h2 id="form-title"><i class="fa-solid fa-plus-circle"></i> إضافة مشكلة جديدة</h2>
+        </div>
+
+        <div class="admin-form-container">
+            <form id="add-problem-form">
+                <!-- المشكلة الأساسية -->
+                <div class="form-group">
+                    <label for="problem-title">عنوان المشكلة <span style="color:red">*</span></label>
+                    <input type="text" id="problem-title" class="form-control" placeholder="اكتب عنوان المشكلة باختصار" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="problem-desc">وصف المشكلة <span style="color:red">*</span></label>
+                    <textarea id="problem-desc" class="form-control" rows="3" placeholder="اشرح المشكلة وما يحدث بالضبط..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="problem-category">تصنيف المشكلة <span style="color:red">*</span></label>
+                    <select id="problem-category" class="form-control" required>
+                        <option value="" disabled selected>اختر التصنيف</option>
+                        <option value="hardware">الهاردوير</option>
+                        <option value="software">السوفتوير</option>
+                        <option value="network">الشبكات</option>
+                        <option value="performance">الأداء</option>
+                    </select>
+                </div>
+
+                <!-- الحلول -->
+                <hr style="border:0; border-top:1px solid var(--border-color); margin: 30px 0;">
+                <h3><i class="fa-solid fa-lightbulb"></i> الحلول المقترحة</h3>
+                <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">أضف حلاً واحداً على الأقل (نص أو رابط فيديو يوتيوب)</p>
+
+                <div id="solutions-container" class="solutions-wrapper">
+                    <!-- Solution fields injected here -->
+                </div>
+
+                <button type="button" id="add-solution-btn" class="btn btn-secondary">
+                    <i class="fa-solid fa-plus"></i> إضافة حل آخر
+                </button>
+
+                <hr style="border:0; border-top:1px solid var(--border-color); margin: 20px 0;">
+
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-save"></i> حفظ المشكلة
+                    </button>
+                    <button type="button" id="cancel-edit-btn" class="btn btn-secondary hidden" style="margin-bottom: 0; background: var(--text-muted); color: white;">
+                        إلغاء التعديل
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-header" style="margin-top: 50px;">
+            <h2><i class="fa-solid fa-list-check"></i> إدارة المشاكل الحالية</h2>
+        </div>
+
+        <div class="admin-form-container" style="padding: 0; overflow: hidden;">
+            <div id="admin-problems-list" style="display: flex; flex-direction: column; width: 100%;">
+                <!-- Issues are injected here -->
+            </div>
+            
+            <div id="admin-empty-state" class="empty-state hidden" style="padding: 30px;">
+                <p>لا توجد مشاكل مضافة بعد.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-check-circle"></i> تم إضافة المشكلة بنجاح!
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 60px;">
+        <div class="container text-center">
+            <p style="text-align: center;">جميع الحقوق محفوظة &copy; 2026 | دليل حلول الكمبيوتر - لوحة تحكم الأدمن</p>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>

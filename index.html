@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حلول مشاكل الحاسوب | الصفحة الرئيسية</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <h1>دليل <span>الحاسوب</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="admin.html" class="admin-link"><i class="fa-solid fa-user-shield"></i> لوحة التحكم</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header & Search -->
+    <header class="hero">
+        <div class="container hero-content">
+            <h2>ابحث عن حل لمشكلتك بسهولة</h2>
+            <p>منصة متكاملة لحلول مشاكل الكمبيوتر، الهاردوير، والسوفتوير.</p>
+            
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="ابحث عن مشكلة (مثال: الشاشة الزرقاء، بطء الجهاز...)">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content container">
+        
+        <!-- Filters -->
+        <section class="filters-section">
+            <div class="filters-container" id="filters-container">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fa-solid fa-layer-group"></i> الكل
+                </button>
+                <button class="filter-btn" data-filter="hardware">
+                    <i class="fa-solid fa-memory"></i> الهاردوير
+                </button>
+                <button class="filter-btn" data-filter="software">
+                    <i class="fa-brands fa-windows"></i> السوفتوير
+                </button>
+                <button class="filter-btn" data-filter="network">
+                    <i class="fa-solid fa-wifi"></i> الشبكات
+                </button>
+                <button class="filter-btn" data-filter="performance">
+                    <i class="fa-solid fa-gauge-high"></i> الأداء
+                </button>
+            </div>
+        </section>
+
+        <!-- Problems Loading Loader -->
+        <div id="loader" class="loader-container">
+            <div class="spinner"></div>
+            <p>جاري تحميل الحلول...</p>
+        </div>
+
+        <!-- Problems List -->
+        <section class="problems-section">
+            <div id="problems-container" class="problems-container hidden">
+                <!-- Data will be injected here via app.js -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state hidden">
+                <i class="fa-regular fa-face-frown-open"></i>
+                <h3>لم يتم العثور على أية مشاكل تطابق بحثك.</h3>
+                <p>حاول البحث بكلمات أخرى أو تصفح الأقسام.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2026 | دليل حلول الكمبيوتر</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
